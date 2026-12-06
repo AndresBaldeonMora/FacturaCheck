@@ -15,7 +15,7 @@
 <div id="app" class="fc" data-theme="light"><noscript>FacturaCheck PE needs JavaScript.</noscript></div>
 <script>
   /* apiBase: '' si FastAPI sirve esta carpeta. demo: true usa demo.js en lugar de la API (GitHub Pages, capturas). */
-  window.FC_CONFIG = { apiBase: '', maxFiles: 50, maxFileMB: 2, demo: new URLSearchParams(location.search).has('demo') };
+  window.FC_CONFIG = { apiBase: '', maxFiles: 50, maxFileMB: 2, demo: new URLSearchParams(location.search).has('demo') || location.hostname.endsWith('github.io') };
 </script>
 <script src="render.js"></script>
 <script src="demo.js"></script>
