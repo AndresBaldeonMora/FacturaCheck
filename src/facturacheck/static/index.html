@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FacturaCheck PE</title>
+<meta name="description" content="Valida facturas electrónicas peruanas (XML UBL 2.1) y exporta un registro de compras en Excel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>html,body{margin:0;background:#ECEFEA}body{min-height:100vh}#app{min-height:100vh}</style>
+</head>
+<body>
+<div id="app" class="fc" data-theme="light"><noscript>FacturaCheck PE needs JavaScript.</noscript></div>
+<script>
+  /* apiBase: '' si FastAPI sirve esta carpeta. demo: true usa demo.js en lugar de la API (GitHub Pages, capturas). */
+  window.FC_CONFIG = { apiBase: '', maxFiles: 50, maxFileMB: 2, demo: new URLSearchParams(location.search).has('demo') };
+</script>
+<script src="render.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

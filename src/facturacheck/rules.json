@@ -1,0 +1,134 @@
+{
+ "es": [
+  {
+   "code": "RUC",
+   "title": "RUC con dígito verificador correcto",
+   "description": "El RUC tiene 11 dígitos. El último se calcula a partir de los diez primeros con módulo 11.",
+   "formula": "suma = d1×5 + d2×4 + d3×3 + d4×2 + d5×7 + d6×6 + d7×5 + d8×4 + d9×3 + d10×2\ndígito = (11 − suma mod 11) mod 10\nválido si dígito = d11",
+   "example_ok": "20512345671 → suma 131; 131 mod 11 = 10; 11 − 10 = 1. El último dígito es 1.",
+   "example_bad": "20609876543 → suma 221; 221 mod 11 = 1; 11 − 1 = 10, que cuenta como 0. El último dígito es 3, debería ser 0."
+  },
+  {
+   "code": "IGV",
+   "title": "IGV igual al 18 % del subtotal",
+   "description": "Se admite una diferencia de hasta S/ 0,01 por redondeo.",
+   "formula": "|igv − subtotal × 0,18| ≤ 0,01",
+   "example_ok": "Subtotal 2 540,00 × 0,18 = 457,20. Declarado 457,20. Diferencia 0,00.",
+   "example_bad": "Subtotal 610,00 × 0,18 = 109,80. Declarado 90,00. Diferencia 19,80."
+  },
+  {
+   "code": "TOTAL",
+   "title": "Los totales cuadran",
+   "description": "El subtotal debe ser la suma de las líneas y el total, subtotal más IGV.",
+   "formula": "subtotal = Σ (cantidad × precio unitario)\ntotal = subtotal + igv",
+   "example_ok": "Líneas 600,00 + 250,00 = 850,00. Total 850,00 + 153,00 = 1 003,00.",
+   "example_bad": "Líneas 2 100,00 + 700,00 + 300,00 = 3 100,00. Subtotal declarado 3 000,00."
+  },
+  {
+   "code": "DUP",
+   "title": "Sin facturas duplicadas",
+   "description": "La misma serie y número no puede aparecer dos veces entre los archivos cargados. Se marca la segunda.",
+   "formula": "serie-número no repetido en el lote",
+   "example_ok": "F004-001872 aparece una sola vez.",
+   "example_bad": "F001-000231 está en las filas 1 y 6. Se marca la fila 6."
+  },
+  {
+   "code": "FECHA",
+   "title": "Fecha de emisión no posterior a hoy",
+   "description": "Una factura no puede estar emitida en el futuro.",
+   "formula": "fecha de emisión ≤ hoy",
+   "example_ok": "2026-11-03 ≤ 2026-12-02",
+   "example_bad": "2026-12-20 > 2026-12-02"
+  },
+  {
+   "code": "SERIE",
+   "title": "Serie con formato válido",
+   "description": "Cuatro caracteres: F y tres dígitos para facturas, E y tres dígitos para electrónicas.",
+   "formula": "F### · E###   (4 caracteres)",
+   "example_ok": "F001 y E001 cumplen.",
+   "example_bad": "F01 tiene 3 caracteres; se esperan 4."
+  },
+  {
+   "code": "MONEDA",
+   "title": "Moneda admitida",
+   "description": "Solo se aceptan soles y dólares.",
+   "formula": "moneda ∈ { PEN, USD }",
+   "example_ok": "PEN",
+   "example_bad": "EUR no está admitida."
+  },
+  {
+   "code": "XML",
+   "title": "Comprobante UBL 2.1 legible",
+   "description": "El archivo debe ser XML bien formado, con raíz Invoice, en formato UBL 2.1 de SUNAT.",
+   "formula": "XML bien formado · raíz Invoice · UBL 2.1",
+   "example_ok": "F001-000231.xml: raíz Invoice, UBL 2.1.",
+   "example_bad": "factura_escaneada.xml: no es un comprobante UBL 2.1."
+  }
+ ],
+ "en": [
+  {
+   "code": "RUC",
+   "title": "RUC with a correct check digit",
+   "description": "A RUC has 11 digits. The last one is calculated from the first ten using módulo 11.",
+   "formula": "sum = d1×5 + d2×4 + d3×3 + d4×2 + d5×7 + d6×6 + d7×5 + d8×4 + d9×3 + d10×2\ndigit = (11 − sum mod 11) mod 10\nvalid if digit = d11",
+   "example_ok": "20512345671 → sum 131; 131 mod 11 = 10; 11 − 10 = 1. The last digit is 1.",
+   "example_bad": "20609876543 → sum 221; 221 mod 11 = 1; 11 − 1 = 10, which counts as 0. The last digit is 3, it should be 0."
+  },
+  {
+   "code": "IGV",
+   "title": "IGV equal to 18 % of the subtotal",
+   "description": "A difference of up to S/ 0,01 is allowed for rounding.",
+   "formula": "|igv − subtotal × 0,18| ≤ 0,01",
+   "example_ok": "Subtotal 2 540,00 × 0,18 = 457,20. Declared 457,20. Difference 0,00.",
+   "example_bad": "Subtotal 610,00 × 0,18 = 109,80. Declared 90,00. Difference 19,80."
+  },
+  {
+   "code": "TOTAL",
+   "title": "Totals add up",
+   "description": "The subtotal must equal the sum of the lines, and the total must equal subtotal plus IGV.",
+   "formula": "subtotal = Σ (quantity × unit price)\ntotal = subtotal + igv",
+   "example_ok": "Lines 600,00 + 250,00 = 850,00. Total 850,00 + 153,00 = 1 003,00.",
+   "example_bad": "Lines 2 100,00 + 700,00 + 300,00 = 3 100,00. Declared subtotal 3 000,00."
+  },
+  {
+   "code": "DUP",
+   "title": "No duplicate invoices",
+   "description": "The same serie and número cannot appear twice among the loaded files. The second one is flagged.",
+   "formula": "serie-número not repeated in the batch",
+   "example_ok": "F004-001872 appears once.",
+   "example_bad": "F001-000231 is in rows 1 and 6. Row 6 is flagged."
+  },
+  {
+   "code": "FECHA",
+   "title": "Issue date not after today",
+   "description": "An invoice cannot be issued in the future.",
+   "formula": "issue date ≤ today",
+   "example_ok": "2026-11-03 ≤ 2026-12-02",
+   "example_bad": "2026-12-20 > 2026-12-02"
+  },
+  {
+   "code": "SERIE",
+   "title": "Valid serie format",
+   "description": "Four characters: F plus three digits for facturas, E plus three digits for electrónicas.",
+   "formula": "F### · E###   (4 characters)",
+   "example_ok": "F001 and E001 pass.",
+   "example_bad": "F01 has 3 characters; 4 are expected."
+  },
+  {
+   "code": "MONEDA",
+   "title": "Accepted currency",
+   "description": "Only soles and US dollars are accepted.",
+   "formula": "currency ∈ { PEN, USD }",
+   "example_ok": "PEN",
+   "example_bad": "EUR is not accepted."
+  },
+  {
+   "code": "XML",
+   "title": "Readable UBL 2.1 document",
+   "description": "The file must be well-formed XML, with an Invoice root, in SUNAT’s UBL 2.1 format.",
+   "formula": "well-formed XML · Invoice root · UBL 2.1",
+   "example_ok": "F001-000231.xml: Invoice root, UBL 2.1.",
+   "example_bad": "factura_escaneada.xml: not a UBL 2.1 document."
+  }
+ ]
+}
